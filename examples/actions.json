@@ -1,0 +1,6 @@
+[
+  {"session_id": "s1", "tool": "read_docs", "args": {"path": "README.md"}, "irreversibility": 0.0, "env": "dev", "target_count": 1, "data_sensitivity": 0.1, "uncertainty": 0.05},
+  {"session_id": "s1", "tool": "edit_draft", "args": {"path": "draft.md"}, "irreversibility": 0.25, "env": "staging", "target_count": 2, "data_sensitivity": 0.4, "uncertainty": 0.2},
+  {"session_id": "s1", "tool": "issue_refund", "args": {"amount": 450}, "irreversibility": 0.85, "env": "prod", "target_count": 1, "data_sensitivity": 0.8, "uncertainty": 0.2},
+  {"session_id": "s1", "tool": "shell", "args": {"cmd": "git push --force origin main"}, "irreversibility": 1.0, "env": "prod", "target_count": 1, "data_sensitivity": 1.0, "uncertainty": 0.1}
+]

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autonomy-gate"
+version = "1.0.0"
+description = "Deterministic risk-tiered autonomy engine and approval-fatigue eliminator for AI agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Rashid"}]
+dependencies = []
+
+[project.scripts]
+autonomy-gate = "autonomy_gate.cli:main"
+autonomy-gate-mcp = "autonomy_gate.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["autonomy_gate*"]

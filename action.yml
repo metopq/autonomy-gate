@@ -1,0 +1,22 @@
+name: "Autonomy Gate Risk Policy Evaluator"
+description: "Evaluate AI agent action logs against deterministic reversibility, blast-radius, and uncertainty risk tiers."
+author: "Rashid (metopq)"
+branding:
+  icon: "sliders"
+  color: "yellow"
+inputs:
+  actions:
+    description: "Path to an agent actions JSON file."
+    required: true
+  format:
+    description: "Output format: markdown, json, or sarif."
+    required: false
+    default: "markdown"
+runs:
+  using: "composite"
+  steps:
+    - name: Run autonomy-gate audit
+      shell: bash
+      env:
+        PYTHONPATH: "${{ github.action_path }}"
+      run: python3 -m autonomy_gate.cli evaluate "${{ inputs.actions }}" --format "${{ inputs.format }}"
